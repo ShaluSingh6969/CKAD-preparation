@@ -1,0 +1,26 @@
+﻿apiVersion: v1
+kind: Pod
+metadata:
+  name: init-demo
+spec:
+  initContainers:
+  - name: init-myservice
+    image: busybox
+    command:
+    - sh
+    - -c
+    - echo "Initializing..." && sleep 10
+  containers:
+  - name: nginx
+    image: nginx
+
+# Init containers run before the main application containers start.
+# They are desinged for setup, preparation, and dependency checks
+# Init containers run sequentially, and each must complete successfully before the next one starts.
+# Example use cases: 
+# wait for DB become reachable
+# download configuration files or secrets
+# Initialize files in a shared volume
+# run db migrations before the app start
+# Perform permissions or ownership setup.
+                    

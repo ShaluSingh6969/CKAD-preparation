@@ -1,0 +1,35 @@
+﻿# Multiple containers in same Pod.
+
+# Shared: network namespace, volumes
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: multi-container-pod
+  labels:
+    app: multi-container
+    env: development
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    resources: 
+      requests:
+        memory: "64Mi"
+        cpu: "100m"
+      limits:
+        memory: "128Mi"
+        cpu: "200m"
+    env:
+    - name: APP_ENV
+      value: "development"
+    - name: LOG_LEVEL
+      value: "debug"
+  - name: busybox
+    image: busybox
+    command: ["sleep", "3600"]
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+
+  # to get a specific container
+  # kubectl get pod <pod-name> -o jsonpath='{.spec.containers[*].name}'
